@@ -1,14 +1,30 @@
-import { useState, FormEvent } from 'react';
+import { useState, FormEvent, useRef } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, Github, MapPin, Send, CheckCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
 
 export default function Contact() {
   const [isSent, setIsSent] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSent(true);
-    setTimeout(() => setIsSent(false), 3000);
+    if (!formRef.current) return;
+
+    try {
+      // Replace the placeholders below with your EmailJS values
+      const SERVICE_ID = 'service_61janzb';
+      const TEMPLATE_ID = 'template_5x9oawc';
+      const PUBLIC_KEY = 'bU_L-5XoCzxhxDETp';
+
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, formRef.current, PUBLIC_KEY);
+      setIsSent(true);
+      formRef.current.reset();
+      setTimeout(() => setIsSent(false), 3000);
+    } catch (err) {
+      console.error('Email send error:', err);
+    }
   };
 
   return (
@@ -33,7 +49,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</p>
-                  <a href="mailto:kelvinjustine@example.com" className="text-lg font-semibold hover:text-violet-400 transition-colors">kelvinjustine@example.com</a>
+                  <a href="mailto:ikechijustine6@email.com" className="text-lg font-semibold hover:text-violet-400 transition-colors">ikechijustine6@email.com</a>
                 </div>
               </div>
 
@@ -43,7 +59,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Phone</p>
-                  <p className="text-lg font-semibold">+234 000 000 0000</p>
+                  <p className="text-lg font-semibold">+234 706 557 6084</p>
                 </div>
               </div>
 
@@ -75,7 +91,7 @@ export default function Contact() {
             viewport={{ once: true }}
             className="p-10 rounded-3xl bg-white/5 border border-white/5 shadow-2xl"
           >
-            <form className="space-y-6" onSubmit={handleSubmit}>
+            <form ref={formRef} className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label htmlFor="name" className="text-sm font-bold text-zinc-300">Name</label>
@@ -84,7 +100,7 @@ export default function Contact() {
                     name="name"
                     type="text" 
                     required
-                    placeholder="John Doe"
+                    placeholder="Your Name"
                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/5 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
                   />
                 </div>
@@ -95,7 +111,7 @@ export default function Contact() {
                     name="email"
                     type="email" 
                     required
-                    placeholder="john@example.com"
+                    placeholder="kelvin@example.com"
                     className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/5 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 outline-none transition-all"
                   />
                 </div>

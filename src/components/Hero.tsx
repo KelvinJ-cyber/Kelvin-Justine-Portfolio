@@ -11,9 +11,9 @@ export default function Hero() {
   const [shouldAutoDownload, setShouldAutoDownload] = useState(false);
 
   const stats = [
-    { label: 'Years of Experience', value: '1+' },
-    { label: 'Project Completed', value: '10+' },
-    { label: 'Happy Clients', value: '5+' },
+    { label: 'Years of Experience', value: '2+' },
+    { label: 'Tech Stack', value: '10+' },
+    { label: 'Projects Completed', value: '5+' },
     { label: 'Optimization Rate', value: '30%' },
   ];
 
