@@ -50,7 +50,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Email</p>
-                  <a href="mailto:ikechijustine6@email.com" className="text-lg font-semibold hover:text-violet-400 transition-colors">ikechijustine6@email.com</a>
+                  <a href="mailto:justineikechi6@gmail.com" className="text-lg font-semibold hover:text-violet-400 transition-colors">justineikechi6@gmail.com</a>
                 </div>
               </div>
 
