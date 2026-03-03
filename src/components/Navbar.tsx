@@ -59,9 +59,11 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
-            <button className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-full text-sm font-bold hover:scale-105 transition-all shadow-lg shadow-violet-500/20">
-              Hire me!
-            </button>
+            <a href="#contact" className="hidden md:block">
+              <button className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-full text-sm font-bold hover:scale-105 transition-all shadow-lg shadow-violet-500/20" >
+                Hire me!
+              </button>
+            </a>
           </div>
         </div>
 
